@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koustav Ghosh — Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --nav-h: 56px; }
+
+    body { font-family: system-ui, -apple-system, sans-serif; color: #111; background: #fff; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: #fff; border-bottom: 1px solid #e5e5e5;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.5rem; height: var(--nav-h);
+    }
+    .nav-brand { font-weight: 500; font-size: 18px; color: #111; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { font-size: 14px; color: #666; text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: #111; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span { display: block; width: 22px; height: 2px; background: #111; border-radius: 2px; }
+
+    @media (max-width: 600px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+        background: #fff; border-bottom: 1px solid #e5e5e5;
+        flex-direction: column; gap: 0; padding: 0.5rem 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 1.5rem; display: block; }
+    }
+
+    /* SECTIONS */
+    section { padding: 5rem 1.5rem; }
+    .section-label {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      color: #999; text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .section-title { font-size: 28px; font-weight: 500; margin-bottom: 2rem; }
+
+    /* HERO */
+    #home {
+      min-height: calc(100vh - var(--nav-h));
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      background: #f9f9f9; border-bottom: 1px solid #e5e5e5;
+      padding: 5rem 1.5rem;
+    }
+    .hero-eyebrow { font-size: 13px; color: #999; margin-bottom: 0.75rem; letter-spacing: 0.05em; }
+    .hero-name {
+      font-size: clamp(36px, 8vw, 64px); font-weight: 500;
+      line-height: 1.1; margin-bottom: 1rem; letter-spacing: -1px;
+    }
+    .hero-sub { font-size: 16px; color: #555; margin-bottom: 2rem; line-height: 1.7; max-width: 480px; }
+    .btn-primary {
+      display: inline-block; padding: 10px 20px; font-size: 14px; font-weight: 500;
+      background: #111; color: #fff; border: none; border-radius: 8px;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-outline {
+      display: inline-block; padding: 10px 20px; font-size: 14px; font-weight: 500;
+      background: transparent; color: #111; border: 1px solid #ccc;
+      border-radius: 8px; cursor: pointer; text-decoration: none; margin-left: 10px;
+    }
+
+    /* ABOUT */
+    #about { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .avatar {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: #f0f0f0; border: 1px solid #e5e5e5;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; font-weight: 500; color: #666; margin-bottom: 1rem;
+    }
+    .about-text p { font-size: 15px; line-height: 1.8; color: #555; }
+
+    @media (max-width: 600px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .avatar-col { display: flex; justify-content: center; }
+    }
+
+    /* SKILLS */
+    #skills { background: #f9f9f9; }
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-chip {
+      padding: 8px 16px; font-size: 13px; font-weight: 500;
+      background: #fff; border: 1px solid #ddd;
+      border-radius: 100px; color: #111; letter-spacing: 0.02em;
+    }
+
+    /* PROJECTS */
+    #projects { background: #fff; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .project-card {
+      background: #fff; border: 1px solid #e5e5e5;
+      border-radius: 12px; padding: 1.25rem; transition: border-color 0.15s;
+    }
+    .project-card:hover { border-color: #bbb; }
+    .project-thumb {
+      width: 100%; height: 140px; background: #f5f5f5;
+      border-radius: 8px; margin-bottom: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; border: 1px solid #eee;
+      overflow: hidden;
+    }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .project-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 0.4rem; }
+    .project-card p { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 1rem; }
+    .project-link { font-size: 13px; color: #111; text-decoration: none; font-weight: 500; }
+    .project-link:hover { text-decoration: underline; }
+
+    /* CONTACT */
+    #contact { background: #f9f9f9; }
+    .contact-form { max-width: 480px; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 13px; color: #666; margin-bottom: 6px; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%; padding: 10px 12px; font-size: 14px;
+      background: #fff; border: 1px solid #ddd;
+      border-radius: 8px; color: #111;
+      font-family: inherit; outline: none;
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: #999; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 1.5rem; background: #fff;
+      border-top: 1px solid #e5e5e5;
+      text-align: center; font-size: 13px; color: #999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-brand" href="#">KG</a>
+    <button class="hamburger" id="ham" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <p class="hero-eyebrow">Web Developer — Chandannagar, West Bengal</p>
+    <h1 class="hero-name">Koustav<br>Ghosh</h1>
+    <p class="hero-sub">I build clean, responsive web experiences using HTML, CSS, JavaScript, and Bootstrap. Currently open to new opportunities.</p>
+    <div>
+      <a href="#projects" class="btn-primary">View my work</a>
+      <a href="#contact" class="btn-outline">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">A bit about me</h2>
+        <p>I'm a web developer from Chandannagar, West Bengal with a passion for building well-structured, accessible, and visually polished web interfaces. I enjoy turning ideas into real, working products — from a simple landing page to a full CRUD application.</p>
+        <br>
+        <p>When I'm not coding, I'm exploring new frameworks, contributing to projects, and continuously sharpening my craft.</p>
+      </div>
+      <div class="avatar-col">
+        <!-- Replace the div below with: <img src="1.jpg" style="width:120px;height:120px;border-radius:50%;object-fit:cover;"> -->
+      <img src="1.jpg" style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <h2 class="section-title">What I work with</h2>
+    <div class="skills-grid">
+      <span class="skill-chip">HTML5</span>
+      <span class="skill-chip">CSS3</span>
+      <span class="skill-chip">JavaScript</span>
+      <span class="skill-chip">PHP</span>
+      <span class="skill-chip">Bootstrap</span>
+      <span class="skill-chip">Angular</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">Things I've built</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-thumb">
+          <!-- Replace emoji with: <img src="clock project.jpg" alt="Clock project"> -->
+           <img src="clock project.jpg" alt="Clock project"> 
+        </div>
+        <h3>Clock project</h3>
+        <p>A real-time digital clock built with vanilla JavaScript, featuring clean typography and live updates.</p>
+        <a href="#" class="project-link">View project →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">
+          <!-- Replace emoji with: <img src="crud.jpg" alt="CRUD project"> -->
+          🗃️
+        </div>
+        <h3>CRUD with PHP</h3>
+        <p>A full create-read-update-delete application using PHP and MySQL with a clean, usable interface.</p>
+        <a href="#" class="project-link">View project →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">
+          <!-- Replace emoji with: <img src="form.jpg" alt="Form Validation"> -->
+          ✅
+        </div>
+        <h3>Form validation</h3>
+        <p>Client-side form validation using JavaScript with real-time feedback and accessible error states.</p>
+        <a href="#" class="project-link">View project →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Let's talk</h2>
+    <div class="contact-form">
+      <div class="form-group">
+        <label for="c-email">Email address</label>
+        <input type="email" id="c-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label for="c-msg">Message</label>
+        <textarea id="c-msg" placeholder="Tell me about your project or opportunity..."></textarea>
+      </div>
+      <button class="btn-primary" style="width: 100%;" type="submit">Send message</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Koustav Ghosh · Chandannagar, West Bengal</p>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    document.getElementById('ham').addEventListener('click', () => {
+      document.getElementById('navlinks').classList.toggle('open');
+    });
+
+    // Close nav when a link is clicked on mobile
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navlinks').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
